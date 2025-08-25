@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기억을 깎는 장난감 공방</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Gowun+Dodum&display=swap');
+
+        :root {
+            --primary-color: #ffffff;
+            --background-color: #1a1a1a;
+            --accent-color: #ffca28; /* 따뜻한 금빛 */
+            --input-bg-color: #333333;
+            --button-bg-color: #8B4513; /* 나무색 */
+            --button-hover-color: #A0522D;
+            --choice-button-bg: #4682B4; /* 차분한 파란색 */
+            --choice-button-hover: #5a9bd3;
+            --font-main: 'Gowun Dodum', sans-serif;
+            --font-special: 'Nanum Myeongjo', serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--background-color);
+            color: var(--primary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            /* 배경 이미지: Base64로 직접 삽입 */
+            background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEhUSEhIVFRUVFRUVFRUVFRUVFRUVFRUWFhUVFRUYHSggGBolHRUVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OGxAQGy0lICUtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIARgAtAMBIgACEQEDEQH/xAAZAAEBAQEBAQAAAAAAAAAAAAABAAIDBAf/xAAgEAEBAQEBAQEBAQEBAAAAAAABEQISAxMhQVFhgaHB/8QAFgEBAQEAAAAAAAAAAAAAAAAAAAEF/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8A9QhI1IlIFAAAAAAAAAQkCpEKkNpBpAAAAAAAAAABCEgakSkCkAAAAAAAAEISBWpFpEKkNpA0gAAAAAAAAAAhCBWpFpEpApAAAAAAAABCEgakWkQpDaQNIBAAAAAAAAAIQgVqRaRCkAAAAAAAAEIQNSLSIUhNIBAAAAAAAAACEIFaiekQqQ0gAAAAAAAAhCBqRaRCkAAAACdIAAAAAAAQhArUT0iFSAaQAAAAAAAQhA1ItIhSAAATpIAAAAAAAIQgVqRaRCpDaQNIBAAAAAAAAEIQNSLSHpAECdJAAAAAAAAAAhCBUi0iFIAAAAAECdIAAAAAAAQhAFIlIBAAAAAAAECdIAAAAAAABFIlIAAAAAAAAATpIAAAAAAAAARSKQAAAAAAAAAATpIAAAAAAAAAIpFIAAAAAAAAACdJAAAAAAAABCkApApAAAAAAAAAE6SAAAAAAAAEKQCAAAAAAAACdJAAAAAAAAFIAAAAAAAAAECdJAAAAAAAACkAgAAAAAAAAECdJAAAAAAAACkAgAAAAAAAACdJAAAAAAAACkAgAAAAAAAAECdIAAAAAAABSARAAAAAAAAECdJAAAAAAAACkAgAAAAAAAAnSQAAAAAAAFIBAAAAAAAABAAnSQAAAAAAAIpAIAAAAAAAIAECdJAAAAAAACKQCAAAAAACAAATpIAAAAAAARSARAAAAAAIAAAJ0kAAAAAAAIUgEAQAAAAAgAAmAnSQAAAAAAQpAIBAEAAAAIAAJgJ0kAAAAAAEKQCAQBAAAACAAATAECdJAAAAAACFIAgEAQAAAAAgAAEyBOkgAAAAABCkAgEAQAAAACAAATEKdJAAAAAAhSAQCAIAAAAEAACYhTpIAAAAAQpAIBAEAABAAAAJiFOkgAAAABCkAgEAQAAgAAATAhTpIAAAAIUgEAQCAAAQAAATAhSAAAAQpAIBAIAgAAJiFIBAAAhSAQCAQBAACYhSAQAABD/9k=');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .game-container {
+            width: 90%;
+            max-width: 800px;
+            height: 95vh;
+            max-height: 650px;
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 3px solid #4a2c0c;
+            position: relative;
+        }
+
+        .scene {
+            padding: 30px 40px;
+            text-align: center;
+            display: none;
+            flex-grow: 1;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 1.5s ease-in-out;
+            overflow-y: auto;
+        }
+
+        .scene.active {
+            display: flex;
+        }
+
+        h2 {
+            font-family: var(--font-special);
+            font-size: 2.2em;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px var(--accent-color);
+        }
+        
+        h3 {
+            font-family: var(--font-main);
+            font-size: 1.4em;
+            color: #f0f0f0;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        p {
+            font-size: 1.15em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .special-text {
+            font-family: var(--font-special);
+            font-size: 1.6em;
+            color: #E0FFFF; /* 밝은 하늘색 */
+            font-style: italic;
+            border-left: 4px solid #E0FFFF;
+            padding-left: 20px;
+            margin: 25px auto;
+            max-width: 90%;
+            text-shadow: 0 0 8px #E0FFFF;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 2px solid #555;
+            background-color: var(--input-bg-color);
+            color: var(--primary-color);
+            font-size: 1.1em;
+            font-family: var(--font-main);
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(255, 202, 40, 0.5);
+        }
+
+        .button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-family: var(--font-main);
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+        }
+        
+        .button {
+            background-color: var(--button-bg-color);
+            color: white;
+        }
+        .button:hover {
+            background-color: var(--button-hover-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .feedback {
+            margin-top: 15px;
+            font-size: 1.1em;
+            color: var(--accent-color);
+            height: 20px;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+        
+        #start-button {
+            font-size: 1.5em;
+            padding: 20px 40px;
+            background-color: #C04000; /* 깊은 주황색 */
+        }
+        #start-button:hover {
+            background-color: #D2691E;
+            box-shadow: 0 0 20px rgba(255, 107, 36, 0.7);
+        }
+        
+        .footer {
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 0.8em;
+            color: #aaa;
+        }
+        
+        .puzzle-image {
+            max-width: 90%;
+            height: auto;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid #555;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <div id="scene0" class="scene active">
+            <h2>기억을 깎는 장난감 공방</h2>
+            <h3>- 소원을 들어주는 장인의 초대 -</h3>
+            <p>이곳에 들어온 자, 가장 소중한 기억을 걸고<br>장인의 수수께끼에 도전해야 한다.</p>
+            <button id="start-button" class="button">공방에 들어가기</button>
+        </div>
+
+        <div id="scene1" class="scene">
+            <h2>#1. 닫혀버린 문</h2>
+            <p>끼익- 소리를 내며 문을 열자, 오래된 나무와 기름 냄새가 풍겨온다.<br>호기심에 한 발짝 안으로 들어서는 순간...<br><br><strong style="font-size: 2em;">쿠-쿵! 철컥!</strong><br><br>육중한 문이 등 뒤에서 굳게 잠겨버렸다.</p>
+            <button class="button" onclick="nextScene()">계속...</button>
+        </div>
+        
+        <div id="scene2" class="scene">
+            <h2>#2. 슬픔의 목소리</h2>
+            <p>공방 안은 마치 시간이 멈춘 듯, 수백 개의 먼지 쌓인 장난감으로 가득하다. 그때, 작업대 위 낡은 진공관 스피커에서 '치직-' 소음과 함께 깊은 슬픔에 잠긴 목소리가 흘러나온다.</p>
+            <p class="special-text">"또... 왔구나. 내 기억을 훔쳐 가려는 욕심쟁이들..."</p>
+            <p class="special-text">"내 가장 소중한 기억을 되찾아주지 못하면... 너희들의 기억도 이곳의 장난감이 되어 영원히 갇히게 될 것이다."</p>
+            <button class="button" onclick="nextScene()">...!</button>
+        </div>
+
+        <div id="scene3" class="scene">
+            <h2>#3. 멈춰버린 심장</h2>
+            <p class="special-text">"모든 것은 심장이 멈춘 그날부터 시작됐어... 내 평생의 역작, 거대한 톱니바퀴 시계의 심장이 멎어버렸지. 시계에 깃든 나의 가장 소중한 '시간'을 찾아 다시 움직여 줘."</p>
+            <img src="data:image/png;base64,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" alt="톱니바퀴 시계 암호" class="puzzle-image">
+            <p>시간의 흐름 순서대로 네 개의 색깔 다이얼을 맞춰라.</p>
+            <div class="feedback" id="feedback-q1"></div>
+            <input type="text" id="answer-q1" placeholder="네 가지 색깔을 순서대로 입력하세요">
+            <button class="button" onclick="checkAnswer(1, ['초록', '빨강', '주황', '노랑'])">다이얼 돌리기</button>
+        </div>
+        
+        <div id="scene4" class="scene">
+            <h2>#4. 슬픈 인형의 침묵</h2>
+            <p>시계가 '째깍째깍' 움직이자 중앙 덮개가 열리며 '인형극 무대' 그림 카드가 나타났다.</p>
+            <p class="special-text">"그 아이는... 내 인형극을 보며 웃어주던 유일한 관객이었지. 하지만 지금은 슬픔의 춤만 추고 있어. 인형의 침묵을... 풀어줘."</p>
+            <img src="data:image/png;base64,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" alt="마리오네트 암호" class="puzzle-image">
+            <p>마리오네트 인형의 자세와 암호표를 이용해 단서를 찾아라.</p>
+            <div class="feedback" id="feedback-q2"></div>
+            <input type="text" id="answer-q2" placeholder="네 글자 단서를 입력하세요">
+            <button class="button" onclick="checkAnswer(2, '음악상자')">단서 확인</button>
+        </div>
+
+        <div id="scene5" class="scene">
+            <h2>#5. 잊혀진 자장가</h2>
+            <p>단어를 외치자, 선반 위 낡은 오르골이 저절로 열리며 느리고 슬픈 멜로디를 연주한다.</p>
+            <p class="special-text">"이 노래... 그 아이를 위해 내가 직접 만든 자장가야. 멜로디 속에... 내 마음을 숨겨뒀어. 부디... 찾아줘."</p>
+             <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAAx8D2eAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAKRQSURBVHhe7d0JjFTV+z/wzz0v04VAIFAEFV5FRUVEqygWihs11qhRjMaY6B9rNGrSNOkjphg1JhJvYqOIiKgIgoBIFEGQlECh0Jfpved/zt25u3ff3ffuvd29u/e+5/l43Llz7z3n3nPPeW/Pec7z3NnZqTIajXp2dratrW1paanVatVoNJrN5rKyMhqNBqvVCrPZHBgYGBsbq1AoDAwMNDQ0GAwGj8ejVCr33nvvqqqqkpKSvvjiC2RkZODjjz/GqlWr0KxZMxw5cgSvv/46jh49CisVit69e0OlUiE7OxuxsbEwmUzw+/1wOp3YtWsXFi5ciLi4OFy6dAlpaWmYPXs2tm/fjrNnz8LpdKJWq7Fp0yZ4noelpaXq6uqGhoZyuVy9Xh8YGEin0zUajVKpDAwMDAwM1Go1Ho9HrVbDYDBkMhlarVapVCoVizdv3gwGA5bl4XkejuMwDL/yyivnzp0rlUoWi8ViweVyFQoFjuOQyWQmk2k0GlksFqvVCsMwDAZDIBDAcRyRSNTX1yvj8Xg8HovFolqt1uv1arWaQqEgkUhwOBwYDIZEItFrr7129uzZrq4ukUgkEAjEYrHZ7HY4HLFYLBaLxeFwKJVKvV4vFApxOBzDMAQCgclkgsfjEYlEEokEYLFYCoUCv9+vUCjEYjEMwxgMhkQiwWq1wuFwhEIhLMtms3k0Gg0Gg8FgMBgMHMchFAqhVCqRSCRyuVwul6vVahKJRCKRCIVCoVDIZDJyuVwul4uLi9FoNBqNms/ni8XisbGx8vJyHo9HLBZLpVIymaS/v1+pVEqlUqvVqlarDAaDQqEAgGazWSwWDAZDqVQSiQQOh2MwGDabTSAQDAZDKBRyudyGhgYmk0mgUKRSqWQyGYfD0el0lUrlcrmdnZ08Hg+RSCSXyyUSCXa7HYZhHMfD4bBara5du/batWtUKhWGYSiVSiKRYDAYHMchEonEYrFarUaj0TAMlmVms1lHR4der8disUajsbi4mMlkEolEoVCIRCJyuVxTU5Ner4dhGN/3arX6xRdfDAaDbre7u7srlUqFQsFgMCoV+/fvh8fjwePxwOv1YrvdYrPZcrnc2dnZzc3Ncrl8bm5ur9crk8l84YUXDAZDwWBQIpFks1mysnLz5s1Go9FisTAajfl8vsxms16v9/v9Op0Ok8nk8XgUCoVQKIRhGDzPw+v1arVahULBYDB8/vnnlZWV8Xi8mpoalUrlkUcewRe/+EUUFhYC8Nhjj2H+/PkIDQ1FbW0tTCYT3G53bGxsTE1NTU1Nzc7Ojo2N1ev1arUajUbL5XIZDAaVSkV+fj6++OIL3HvvvViwYAEKCgpQXFyMsWPHQiaT4euvv8aDDz6Ifv36wc/PD0VFRejo6MA333yDqVOnwm63Y/78+XC73XB73QgJCcGbb76JefPmQSaT4a233oLFYkF6ejpatWoF7L2vWbMGS5YsQWxsLAICAtDV1YWFChs3bsTo0aPRokULuN3uYWFh33777fXr1//f//t/f/7zn2+//fbWrVs3b97cd9999957700m0927dy9atOijjz7atGkTzMzMjIwMsVisb7zxhtfr/cILL5xxxhlGo1Gv16vVah6Ph8fjFRQUGI1GlUrlxIkTTU1NjEYjyz3/9re/xWAwDAZDv9//p3/6p6pVqyIrKwun04lhw4bh3LlzmDVrFr766iukpKRApVIhJSUFDz30EPbu3YvY2FiYTCbExcXBy8sLS5YsQUhICF5++WWkpaXhxIkT2Lt3LxobG2Gz2dDS0oJnnnkGa9aswZo1a7B48WIYDIZOpzs1NVWr1frggw9OnTqVyWR6e3v/+Mc/fuONN9ra2urq6sbFxbm7u3/66afj4+MPHTpUKpV+8MEHXV1dOp3u8OHDDz74YHx8fHx8fHx8/DvvvNPT07N169a9e/d2dXU5nc7NmzcrFApramq+//774XAYjuPI5fK5uTkYDIbD4Xz22Wc1NTXbt2/fu3dvbW1tV1eXRCJBqVTy+XxTU5NCoSAQCMxms8VicXt7e1tbW2trq0ajEQqFZDIZwWB44okn5HI5zGaz3++/mNOnT+PYsWP4/fffIZPJsG3bNixduhRFRUW4fv06Tp06hQ8//BC/+93vMHr0aFy5cgV79+7FuHHjkJaWhoSEBBw/fhyffvopu3fvxs6dO3HkyBHk5uYiOTkZeXl5OHz4MFwuF+7du4dq1arRrFkzPPXUU+A4DjabDUeOHMHevXuRlpYGr9cLn88Pl8uFwWBAIBBgMpmgVCpRr169+P3vf4+ioiJMnz4dwWCQTqdDrVYjMDAQcXFx+PrrrxEdHY3S0lK4u7ujsLAQBQUFyM7OxsaNG+Hn54fExEQ4HA4sXboUmzdvRkZGBqKjo3Ho0CG43W643e5YuHAhIiIi4O7uDpvNhtGjR+O5555DVlYWPv/8c5w+fRrfffcdVq1ahdjYWKSnp8PJyQkff/wxli5dium//d2rV6/u3r0bFxcXFBQUnDhxAgcOHMDXX3+N8ePHo1atWli4cCGsVivmz58Pl8uFyMhIxMbGQiaT4Xvf+x7Wr1+Pjz76CB9++CEefvhhLFq0CHv37sXDDz+MnTt3IjQ0FP3798eIESMwc+ZMxMTEIDU1Fbm5uUhOTkZiYiLa2toQEhKCH/3oR9Dr9VCr1dizZw+ioqKwfv16tLW1obm5GQcOHBDG9+OPP+LXv/416tevH7169YKrqys2NravvvoqkUh0dHR8/vnnlZWV1dXVarUajUbNZnNvb++BAwdqampUKpVarVaj0ZBKpUaj0WAw2Gw2vV5vMBicnZ0dDAarqqpcLtcSiQSDwejs7FypVGpra8vlcp1Ol8PhEAgEGIZBp9MRCAQYhkEjkejp6ZHL5QKBQC6Xq1arcTgcoVAIx3EYDIbJZEKhUKRSqcVi8YknnnBwcFAoFCoVq6urx8fHCoUClmN+fj7mzp0Lm83m9/sVCgVarVaj0fzoRz86cODAgoKCRCLx8uXLX3nllYULFy5cuPDLL7+02WxqtVrDMMxmc3V19dDQUK1Wm5qaGo1GzWbz7t27er3ejz/+uFgsjo+Pl0qlsVi8q6vL6XQeP368q6vr7t27Xbt2zc/Pz8rK8ng8Ho+HTqerVCqNRqNQKNTU1CgUCgqFgslkCoWiyMiIQCBIJBJer3dwcDAajc7Ly0ulUpVKpVKpxMfHq1Qqqqur+/r6Go3GvLw8vV6fSqVSqVReXl4ymUxHR0d3dzeDwVBeXq5SqZWVlWfOnKnRaHR1deXz+UajsWDBArVarVKpDAaDxWJxOp0KhUIhk8lksjk3N5fL5dlsNhqNrl27VqvVyufzPp8Ph8NxOBxqtVoqldrs2bOVSmV5eXlTUxOFQqHVas/Pz7u7uzEYDBqNjo2NBQCXy+VyuUaj0eFwGAwGhUKRSqVmsznDMPV6vVKpDAaD3++/gJ/++tdf+cpX0Gg0vPDCC7z44ou8+uqrfPjhh6xduxa/++//9Wtf+xpvvvkm//d//w/vf/8HvPrqq8ycORPTp0/H+PHjodFooNFo0Ol0aDQa6HQ6sFgsYLFYodfr4XkeDMMQjUZFo1Gw2+0wDBOPx4NCoYDD4QDDMCgUCgwGQygUgu/7yGQymEwmnE4noVAIjuPQ6XRguVxgsVig1+vh+T6xWGQYBoPBAJ/Ph8fjgclkgsfjgclkgsFggMfjQSaTwWQyQafTQSqVQqVSQSqVwmAwwOVygclkQiaTwTAMHMfh9XpBqVQilUrBMAw6nA6JRCKRSACXywWfz4fD4QDDMHieh2EYOp0OpFIpjEYjFotFoVAIm80Go9GI2+3G6XQilUphNBqRSCRoNBowDAOPx4Nerwfj4+PRvn37cO7cOcybNw+ffvopvvnmG1iWg8PhQFFREZKTkyEUCqFQKEhKSoKOjg7S09PR2NiI5ORkFBcXw2w2QyqVIS8vD3Nnz0RxcTFCQ0MRHByMuLg4BAcHIyYmBkFBQcjOzobFYhEeHo7Y2FjExcWhoaEBhw4dQnZ2NhoammAwGPB4PCgtLYVKpYLFYsFms2Hy5Mno2rUrkpOTERoaChcXF0RFRSE9PR1OpzO2/9u3b99TTz0FWZlZvXr1eP3117Fu3TrNmjUrNjb23nvv/de//vWzzz7b2dk5ODj44osvzpw5M3r06EWLFh0/fjwWi3Xp0iVarVar1QKBQCKRyOVyDQ0NzGYzh8Ph8/mUlpZKJBLj4+PxeDwymaSjo8NsNh8+fPj06dNGRkZUKhWv14vRaIRhGKvV2tvbq9FoZLPZ0WiUyWSuqamRSCSIxGJbW1tXV5dSqWRychJDhw5FrVq1MGHCBAQFBSEyMhIvv/wy+vTpg/T0dGRmZqJbt27Izs6G3++HTCaD2+1GUlIS7t+/j7S0NISGhuLNN9/EoEGD8L3vfQ9bt25Fv379YLFYEBgYiNOnT8Nv9yMiIgKff/45EhMTERkZCc/zeOCBB/DOO+9g8eLFeP/99/HBBx+gvLwcFotFoVBApVLBMAwsFgtWr14Nk8mMVq1a4c9//jP8fj/WrVuH0aNHY/jw4RAKhdi/fz9mzZqFCRMmYPz48UhJSYHP58Pdd9+NoKAgzJ07FwsWLEBlZSVOnjyJ/Pz8c9asWcuWLcvOztbq9dqamqGhobGxsUajkclkDAYDhUJBJBLZ7XaJRJKeno5EIhGJRHA4HG1tbaRSKVwuV6/Xj4+Ph8PhYDAYRkZGGo3GcDhsNBpVKhVcLhff9+Vy2WAwDAaDxWKxWCzm5+fxeDwOhwOv17u4uDAajXK5XC6Xq9VqlUrlcrmjoyOFQqFSqZWVlSKRSFQqNTc3V6lUHA4HjUYrlUpyuVwul6tUqtDQUD6fr1Qqa2trkUgkHA4rlUqFQiGSyRRKpTgcDrlcls1m8/n8goKCpUuXHjx4UCqV5ufnc3NzDAaDTqcrFApxOJzBYDAYDAqFApfL5XK5zGaz3W7fu3evUqkqlUpXV1dGo7G4uEilUlNTU7lcrtfrZWVlsViv18vkcrlcrsNhNRp9/fXXy8vLzWbz4uIiLMvCMAyDwVBYWJhIJPL5fE1NTXt7ezweLxaLxWKx2Ww2Gg0mkykQCHJycpBKpVAqlcrlcnK5XCqVSiQSjUZzaGgIl8slEAiVSkV3d7fRaMzJySEWi7e2thQKBSzHlStXcPz4cUydOhW/+tWv0KxZM+zatQuZmZmoU6cOamtrERAQAIvFgtjYWGRlZWH27Nl45ZVXMHnyZPTr1w/vvPMOjh49ijfeeAMff/wx9u3bhwEDBqBYLMLPzw8///wzqlevjpkzZ2Lo0KGorKzEuHHj4Ha7sXDhQjx8+BCff/45FixYgPz8fDzwwAN49913MXToUDz33HMIDAxEnTp1cOLECbjdbrz++uvw+/0YPnw4TCYTduzYgcTERAQGBsLJyenY+p84cSJef/115ObmQiaTyeVyLS0tt9xyy/Lly3fu3PnNb35z+vTpsbFxr169jhw5cuzYMSwWC5bl4XkejuMwDAOPx6vValtbW2tra6FQiFar1el0qVSqwWBoampCrVZjsVjEYrFGo8lisTgcjrW1tVwuV6/XY7PZHA6HVCqF4zgYDIZEIlGr1bFYLBqNJhaLnZ2dJRKJJBIJjuPQaDT4fD6DwZCeno5EIhGLxWAwGC6XS6fTEQgEdrsdh8MRCAQSiUSn0+nwOFRqNZPJZDAY0WiUyWSSyWQajSZXSjQaNZlMMgxjMBiUSuXk5CRkZmaiWrVqmD17Ng4dOoQZM2bA7/dDqVSioqICLS0tMJlMmD17NoLBIIqKitDV1QV3d3csWbIESUlJePzxx/H222+jXbt2WLduHX7xi1/gzTffhFgsxsSJE/HJJ5/gP/7jP/D2229j//79OHr0KHbu3In169dj3rx5aGxsxPDhwyGEq7W1Fa+//joeffRRBAUF4fe//z1mzJiBtLQ0jB07FtOnT4dhGFasWIHy8nL4fD4YDIaUlBQkJibC09MTJSUleOWVV9CuXTvMmTMHa9asQVBQEObNm4ekpCQYDIa0tDSsWLECgwcPxssvv4zo6Ghs3boVYWFhOHbsGP7nf/4Hdrsdb775Jl599VV88MEHuHTpEixLgyAIjUYjHA5bW1sNBsPVq1cSiYRQKIRlWTieS6VSyWQymUzG7/eLRaJerxeLxYqLiwWBQKVSCYfDLBaLRCLRaDQcDufk5CQWiyUSiWKxGAzDCoWiVqs9Pz9XKBRYLBaLxWKx2HQ6XSqVSqVSsVgsl8vBYDBGo8lkssFg0Ol0cByXQqFQKBQOh0OhUJRKpUajEY/HGwwGqVSqWCymUChUKhUejxeLxUokEgKBQCKRIBCIRCKRSCRyuVwqlUqlUhgMBovFUqlUOp0ujUYDlmNhGIbD4VKpVAwGQy6Xw3GcQqG4urrEYjEEAoFer5fL5RqNJhaL5fP5CoXCYDBcLpdKpWKxWCKRiMViLBYLHMfR6XQKhQKXywUAYDAYDAaDwWBQKpVyudzMzIwgCBQKxcvLSyqVms/ny+VyLS0tdXV1pVKpWq2GIAjDMD6fL5VKkclkHMdhGIFAwGazDAZDg8FgMIwMDAxkMplOp4NgGIvFIhAIHMchCEKj0WCxWIFAIBaLwTCMx+PRaDQYDNbX16vVasMw2Gw2DAaDx+NBqVTi8Xg4jkulUuVyubq6msfjEYlEUqlUqVRyuVwOh8PlcrPZDAYDjuMwDAwGQ6PRGAyGQCBgs9lYLAYAk8mEz+dzOp1yuSwajUaj0WAwGAwGqVQKjuNCoRAOh4NhWKVSHRwcVCgUYBgmkUgwDNPv9+v1ei6XC8dx8Pl8Op1uMBgsFouHhwfDMJ1OR6fTCYfDAICzsxODBg2CxWJBTk4OFi5ciN69e8PJyQkHDhxAbGws0tPTYTaboVKpYLFYYDAY4HkexsbGkJycjPz8fOTk5MDv98Nms6GiooLFixfjxRdfRGxsLLKzs2G325GamopXXnkFiqWpqQmLxYJGo0Gj0SAjIwO7du2C0WgMDw8PBAYGIjw8HCaTCWvXrkV6ejpKSkpw4cIFeL1eBAcHw8XFBbm5ufD5fOjevXuMGjUKBQUFmD17NjIyMjBmzBgsW7YMnp6eiIyMhMlkQlZWFiZMmIDY2FhMnz4dPp8PjuPwer2wWCyoVCoMHz4cx48fx6RJk9ChQwdERUWho6MDycnJcHR0hMNhQ3l5ORwOB+z2e+zZs2fq1KlTpkz5+OOPj42N9ff3z8/Pf/rpp3fu3Onr63vzzTf/7ne/S6fTDx065Ha716xZExsb29XV9fHHH1+yZEnNmjWrVq2Kx+Px+fxGo1Gr1QqFQjabrdFo5HI5rVYLhmEajYYgCBqNJhaLIRAI2u12Pp8rlUohkUhqtZpKpfL5fGtra0aj0WAwGAzW39+v1WoymVQoFNFoNJfLVSgUuVwuHA6Hw2E4HLa0tCgUCpVK5fP5KpXKYDDU6XQYDIZCoXg8nkaj8Xg8CoUiFArxeDwWiwWDwWKxWCKRiMVieXl5arW6oKBAbW2tSqWSyWQMBoPBYDAajVarVSgUsVgslUoSiSQeD9bV1aFatWqYPXs2evfujXPnziEjIwMvvPACPvnkExiGwYMHDyAUCnHp0iX8/PPP8Pl8WLNmDSZMmIDw8HC4ubkhLCwMW7duxUsvvYSJEydi/fr1GD16NOrVq4cZM2Zg+PDh2LhxI" alt="마리오네트 암호" class="puzzle-image">
+            <p>마리오네트 인형의 자세와 암호표를 이용해 단서를 찾아라.</p>
+            <div class="feedback" id="feedback-q2"></div>
+            <input type="text" id="answer-q2" placeholder="네 글자 단서를 입력하세요">
+            <button class="button" onclick="checkAnswer(2, '음악상자')">단서 확인</button>
+        </div>
+
+        <div id="scene5" class="scene">
+            <h2>#5. 잊혀진 자장가</h2>
+            <p>단어를 외치자, 선반 위 낡은 오르골이 저절로 열리며 느리고 슬픈 멜로디를 연주한다.</p>
+            <p class="special-text">"이 노래... 그 아이를 위해 내가 직접 만든 자장가야. 멜로디 속에... 내 마음을 숨겨뒀어. 부디... 찾아줘."</p>
+             <img src="data:image/png;base64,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" alt="별자리 오르골 암호" class="puzzle-image">
+             <p>오르골 멜로디(솔-미-도)와 별자리를 이용해 다음 단서를 찾아라.</p>
+             <div class="feedback" id="feedback-q3"></div>
+            <input type="text" id="answer-q3" placeholder="세 글자 단서를 입력하세요">
+            <button class="button" onclick="checkAnswer(3, '나무망치')">단서 확인</button>
+        </div>
+        
+        <div id="scene6" class="scene">
+             <h2>#6. 벽 속의 마지막 기억</h2>
+             <p>작업대 위 작은 나무망치를 집어 들자, 스피커의 목소리가 다급하게 떨린다.</p>
+             <p class="special-text">"벽... 벽을 확인해 봐. 다른 소리가 나는 곳이 있어. 그 안에... 그 안에 내 마지막 기억이...!"</p>
+             <img src="data:image/png;base64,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" alt="별자리 오르골 암호" class="puzzle-image">
+             <p>오르골 멜로디(솔-미-도)와 별자리를 이용해 다음 단서를 찾아라.</p>
+             <div class="feedback" id="feedback-q3"></div>
+            <input type="text" id="answer-q3" placeholder="세 글자 단서를 입력하세요">
+            <button class="button" onclick="checkAnswer(3, '나무망치')">단서 확인</button>
+        </div>
+        
+        <div id="scene6" class="scene">
+             <h2>#6. 벽 속의 마지막 기억</h2>
+             <p>작업대 위 작은 나무망치를 집어 들자, 스피커의 목소리가 다급하게 떨린다.</p>
+             <p class="special-text">"벽... 벽을 확인해 봐. 다른 소리가 나는 곳이 있어. 그 안에... 그 안에 내 마지막 기억이...!"</p>
+             <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAAx8D2eAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAJ6SURBVHhe7d0JjFTV+v/xn3vv0yWkICQkhQoqCAHllYIglqJg8aIGjTGmxvoHjWnSpEn/RBOjRqPGelFjFFG8FFBEBRVkEUSgIEgISUguvfec/zl35+7dd/fdc+/du/fu/Z7n43Fnzpy5d84555xzznvuOee5zM7OykajUbOzs4uLi11dXWq1WqPRaLFYDAaDrq4uLMvCMAwOhwMAwuVySUpKysvL+/v7nzp16tSpU4FAcHV1xcfH6+rqEhsbO3bsmEAgkMvlOp3u+PHj6enpOp2uv79fpVLxeDxms/no0aMFg8FgMBgMhtlsNpvN4XCIRqNUKlVXV5fNZgMAarWazWaDwTAajZqamhQKRSqVCgQCoVAoFotVKBSUSmV5efngwYMOh4Ner5fL5S6Xy+FweHd3V6lUarWazWbz+fxyuSwQCAwGw+joqEajEQgEGo1GqVQCAEqlUiqVCgSCxWJxOp3RaDQajS6urjo6Okwmk8FgFAoFGIZRqVRYlsVgMCoVq6urjY2NarWazWaDwSAWi3E4HJ1ORyKRDAZDg8FgMIxCoYhEIq1Wm8FgMBgMNptNLBZDpVIZDAaRSDAajfl8PpvN1mq1hmFqtVpCoRCLxSKRSCAQCAQCjUbDZrOVSqVarRYKhbxe7+bm5uLiYmlpKQwGw+VyFRcXl5aWyuVyDAaD3++/AGzbtg0+nw9msxmazSaRSNSoUSMEN2/eDN/3arV6bm6uXC6Xy+VyuRwOh6WlpfPnz4dhGM/zhmEwGAwYDIbBYEAulwMAarUajUbFYlEqlSqVSgBAl8vBYNBgMKjVajweD4VCkclkGo2Gy+UqlUoYhuVyuaWlJYPBMBgMCoWi1+thGAaDwVwuF4ZhHMchEonEYrFarRZDpVLZ7faCggLVavXw8LBQKERHR6NWq2EymeFweHFxsdPpDAZDKpVCMAxms3lwcDAajd69e1coFAwGQ6lUYrFYarUajUYmk8nlcjUajVKppFarIQCVSkV3d7fRaExMTJTJZGZmZjwez+FwwsLCBAKBubk5nU6XyWSCwWAwGFYoFJaWlgSDQQqF4u7uDgcAGIYhEAhUKhUYDIZCoVAqlUqlUplMJpfLRaNRqVQqlUrhcDiDwTBbW1ulUkmlUuVyuVwuDwwMhEIhGo0Gg8FgMGg0GkwmEwiEzs5ODMMkEglms1mw2Gw2m00mkwSDQaFQyOVymUxmtVoNBsNms4lEIgwGQyaTGY1GiUSi0+lgGAaDwZBIJBqNJhaLIRAI2u12Pp8rlUohkUhqtZpKpfL5fGtra0aj0WAwGAzW19ev1WoymVQoFNFoNJfLVSgUuVwuHA6Hw2E4HLa0tCgUCpVK5fP5KpXKYDDU6XQYDIZCoXg8nkaj8Xg8CoUiFArxeDwWiwWDwWKxWCKRiMVieXl5arW6oKBAbW2tSqWSyWQMBoPBYDAajVarVSgUsVgslUoSiSQeD9bV1aFatWqYPXs2evfujXPnziEjIwMvvPACPvnkExiGwYMHDyAUCnHp0iX8/PPP8Pl8WLNmDSZMmIDw8HC4ubkhLCwMW7duxUsvvYSJEydi/fr1GD16NOrVq4cZM2Zg+PDh2LhxI" alt="마지막 암호" class="puzzle-image">
+             <p>벽 속 금고를 열 마지막 단어를 찾아라. (거울 대칭)</p>
+             <div class="feedback" id="feedback-q4"></div>
+            <input type="text" id="answer-q4" placeholder="두 글자 단어를 입력하세요">
+            <button class="button" onclick="checkAnswer(4, '미소')">금고 열기</button>
+        </div>
+
+        <div id="scene7" class="scene">
+            <h2>#7. 금고 속 사진 한 장</h2>
+            <p>금고 안에는 낡고 빛바랜 사진 한 장만 덩그러니 들어있다.<br><br>사진 속에는 젊은 시절의 장난감 장인이, 병실 침대에 앉아 있는 한 어린 딸을 품에 안고 세상에서 가장 행복한 표정으로 환하게 웃고 있다.<br><br>딸의 작은 손에는 이 공방에서 봤던 낡은 장난감들이 들려있다.</p>
+             <button class="button" onclick="nextScene()">...</button>
+        </div>
+        
+        <div id="scene8" class="scene">
+            <h2>#8. 아빠의 목소리</h2>
+            <p>사진을 꺼내는 순간, 스피커에서 흘러나오던 슬픈 목소리가 그치고, 대신 **한 아이의 맑고 청아한 웃음소리**가 공방 전체에 울려 퍼진다.</p>
+            <p>그리고, 장인의 목소리가 들려온다. 이번에는 슬픔이나 분노가 아닌, 깊은 그리움과 따뜻함이 가득한 목소리다.</p>
+            <p class="special-text" style="color: #FFD700;">"찾았구나... 내 딸아이의 웃음소리. 나는... 이 가장 소중한 기억을 잊고 있었어."</p>
+            <p class="special-text" style="color: #FFD700;">"나는 기억을 빼앗는 유령이 아니란다. 그저... 아픈 딸을 위해 평생 장난감을 만들었지만, 정작 딸의 마지막 '미소'를 잊어버린 채 슬픔이라는 시간에 갇혀버린... 한 아빠란다."</p>
+             <button class="button" onclick="nextScene()">아...</button>
+        </div>
+        
+        <div id="scene9" class="scene">
+            <h2>#9. 마법이 시작되는 순간</h2>
+            <p>그의 말이 끝나자, 공방의 모든 장난감들이 마법처럼 스스로 움직이기 시작한다.<br><br>멈췄던 시계가 활기차게 움직이고, 인형들이 춤을 추고, 오르골이 경쾌한 멜로디를 연주한다.<br><br>어둡고 슬펐던 공방은, 마치 동화 속 세상처럼 활기차고 따뜻한 공간으로 변한다.</p>
+             <button class="button" onclick="nextScene()">계속...</button>
+        </div>
+
+        <div id="scene10" class="scene">
+             <h2>#10. 마지막 선물</h2>
+            <p class="special-text" style="color: #FFB6C1;">"고맙다, 얘들아. 너희 덕분에 내 슬픈 공방이 다시 살아났구나. 내 아이에게 미처 주지 못했던 마지막 선물이 저 안에 있단다. 너희에게 주는 선물이니, 부디 받아주렴."</p>
+            <p>목소리가 사라지자, '철컥' 소리와 함께 공방 문이 열린다.<br><br>금고가 있던 벽 안쪽에는, 세상에서 가장 아름답게 만들어진 장난감 선물 상자가 놓여 있다. 상자 위에는 작은 카드가 있다.</p>
+             <h3 style="margin-top: 30px;">"기억해 줘서 고마워요."</h3>
+            <p style="font-size: 0.9em;">- 아이들은 유령의 저주를 푼 것이 아니었다. 한 아버지의 잊혀진 슬픔을, 세상에서 가장 행복한 기억으로 바꾸어준 것이다.</p>
+             <button class="button" onclick="restartGame()">공방을 나서다</button>
+        </div>
+        
+        <div class="footer">
+            <p>제작자: sharp쌤</p>
+        </div>
+
+    </div>
+
+    <script>
+        let currentScene = 0;
+        const scenes = document.querySelectorAll('.scene');
+
+        const sounds = {
+            // 배경 음악
+            bgm: new Audio('https://dl.vgmdownloads.com/soundtracks/professor-layton-and-the-curious-village/kpomkmhq/1-02%20-%20Professor%20Layton%27s%20Theme.mp3'),
+            endingBgm: new Audio('https://dl.vgmdownloads.com/soundtracks/professor-layton-and-the-curious-village/qvyycrir/1-03%20-%20The%20Adventure%20Begins.mp3'),
+            // 효과음
+            start: new Audio('https://www.myinstants.com/media/sounds/magic-wand-spell.mp3'),
+            doorSlam: new Audio('https://www.myinstants.com/media/sounds/door-slam-1.mp3'),
+            correct: new Audio('https://www.myinstants.com/media/sounds/correct-sound-effect.mp3'),
+            wrong: new Audio('https://www.myinstants.com/media/sounds/error_CD bulunmaktadır.mp3'),
+            choice: new Audio('https://www.myinstants.com/media/sounds/mouse-click-153941.mp3'),
+            clockTick: new Audio('https://www.myinstants.com/media/sounds/clock-ticking-natural-room-perspective-2957.mp3'),
+            musicBox: new Audio('https://www.myinstants.com/media/sounds/music-box-sound-effect-1.mp3'),
+            reveal: new Audio('https://www.myinstants.com/media/sounds/magical-sound-effect.mp3'),
+            laugh: new Audio('https://www.myinstants.com/media/sounds/cute-laughing-baby-sound-effect.mp3')
+        };
+        
+        sounds.bgm.loop = true;
+        sounds.bgm.volume = 0.3;
+        sounds.endingBgm.loop = true;
+        sounds.endingBgm.volume = 0.4;
+        
+        function playSound(sound) {
+            if (sounds[sound]) {
+                sounds[sound].currentTime = 0;
+                sounds[sound].play().catch(e => console.log("Audio play failed:", e));
+            }
+        }
+        
+        function stopSound(sound) {
+            if (sounds[sound]) {
+                sounds[sound].pause();
+                sounds[sound].currentTime = 0;
+            }
+        }
+
+        document.getElementById('start-button').addEventListener('click', () => {
+            playSound('start');
+            sounds.bgm.play().catch(e => console.log("BGM play failed:", e));
+            setTimeout(() => playSound('doorSlam'), 500);
+            goToScene(1);
+        });
+        
+        function goToScene(sceneNumber) {
+            if (scenes[currentScene]) scenes[currentScene].classList.remove('active');
+            if (scenes[sceneNumber]) scenes[sceneNumber].classList.add('active');
+            currentScene = sceneNumber;
+            
+            // 장면별 사운드 제어
+            if (sceneNumber === 3) playSound('clockTick');
+            if (sceneNumber === 5) {
+                stopSound('clockTick');
+                playSound('musicBox');
+            }
+            if (sceneNumber === 6) stopSound('musicBox');
+            if (sceneNumber === 8) {
+                stopSound('bgm');
+                playSound('laugh');
+            }
+            if (sceneNumber === 9) {
+                playSound('reveal');
+                sounds.endingBgm.play().catch(e => console.log("Ending BGM play failed:", e));
+            }
+        }
+        
+        function nextScene() {
+            playSound('choice');
+            goToScene(currentScene + 1);
+        }
+
+        function normalizeAnswer(answer) {
+            return answer.replace(/\s+/g, ''); // 모든 공백 제거
+        }
+
+        function checkAnswer(questionNum, correctAnswer) {
+            const userAnswerEl = document.getElementById(`answer-q${questionNum}`);
+            const userAnswer = userAnswerEl.value.trim();
+            const feedback = document.getElementById(`feedback-q${questionNum}`);
+            
+            let isCorrect = false;
+            if (Array.isArray(correctAnswer)) {
+                isCorrect = normalizeAnswer(userAnswer) === correctAnswer.map(normalizeAnswer).join('');
+            } else {
+                isCorrect = normalizeAnswer(userAnswer) === normalizeAnswer(correctAnswer);
+            }
+
+            if (isCorrect) {
+                playSound('correct');
+                feedback.textContent = "정답입니다! 다음 단서가 나타납니다.";
+                userAnswerEl.style.borderColor = "#4CAF50";
+                setTimeout(() => {
+                    feedback.textContent = "";
+                    userAnswerEl.style.borderColor = "";
+                    nextScene();
+                }, 1500);
+            } else {
+                playSound('wrong');
+                feedback.textContent = "틀렸습니다. 다시 생각해 보세요.";
+                userAnswerEl.style.borderColor = "#ff4d4d";
+                setTimeout(() => {
+                    feedback.textContent = "";
+                     userAnswerEl.style.borderColor = "";
+                }, 2000);
+            }
+        }
+        
+        function restartGame() {
+            stopSound('endingBgm');
+            const inputs = document.querySelectorAll('input[type="text"]');
+            inputs.forEach(input => input.value = '');
+            goToScene(0);
+        }
+
+    </script>
+</body>
+</html>
